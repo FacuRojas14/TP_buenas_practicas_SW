@@ -1,0 +1,155 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Libros {
+    char titulo[100];
+    char autor[50];
+    int pub;
+} libro[50];
+
+void agregar(int cantidad);
+void buscar(int cantidad);
+void guardar(int cantidad);
+void mostrar(int cantidad);
+
+int main(int argc, char *argv[]) {
+    int cantidad, menu, bandera = 0;
+    
+    printf("\nIngrese la cantidad de libros a agregar:");
+    scanf("%i", &cantidad);
+    
+    do {
+        printf("\n1-Agregar un libro\n2-Buscar\n3-Guardar archivo\n5-Mostrar todos los libros\n6-Salir\n");
+        scanf("%d", &menu);
+        
+        switch(menu) {
+            case 1:
+                agregar(cantidad);
+                bandera = 1;
+                break;
+            case 2:
+                if(bandera == 1) {
+                    buscar(cantidad);
+                } else {
+                    printf("\nPrimero inicie datos!\n");
+                }
+                break;
+            case 3:
+                if(bandera == 1) {
+                    guardar(cantidad);
+                } else {
+                    printf("\nPrimero inicie datos!\n");
+                }
+                break;
+            case 5:
+                if(bandera == 1) {
+                    mostrar(cantidad);
+                } else {
+                    printf("\nPrimero inicie datos!\n");
+                }
+                break;
+            case 6:
+                printf("\nSaliendo\n");
+                break;
+            default:
+                printf("\nOpcion no disponible\n");
+                break;
+        }
+    } while(menu != 6);
+    
+    return 0;
+}
+
+void agregar(int cantidad) {
+    int i;
+    for(i = 0; i < cantidad; i++) {
+        printf("\nIngrese el nombre del libro: ");
+        scanf("%s", libro[i].titulo);
+        printf("\nIngrese el nombre del autor: ");
+        scanf("%s", libro[i].autor);
+        printf("\nIngrese el año de publicacion: ");
+        scanf("%d", &libro[i].pub);
+    }
+}
+
+void buscar(int cantidad) {
+    int i, q, j = 0, encontrado;
+    char a[100];
+    
+    printf("\n1-Buscar titulo\n2-Buscar autor\n3-Buscar año publicacion\n");
+    scanf("%i", &q);
+    
+    switch(q) {
+        case 1:
+            printf("\nIngrese el titulo a buscar: ");
+            scanf("%s", a);
+            encontrado = 0;
+            for(i = 0; i < cantidad; i++) {
+                if(strcmp(libro[i].titulo, a) == 0) {
+                    printf("\nSe encontro el titulo!\n");
+                    printf("\nAutor:%s\nAño publicacion:%i\n", libro[i].autor, libro[i].pub);
+                    encontrado = 1;
+                }
+            }
+            if(!encontrado) {
+                printf("\nNo se encontro\n");
+            }
+            break;
+        case 2:
+            printf("\nIngrese el autor a buscar: ");
+            scanf("%s", a);
+            encontrado = 0;
+            for(i = 0; i < cantidad; i++) {
+                if(strcmp(libro[i].autor, a) == 0) {
+                    printf("\nSe encontro el autor!\n");
+                    printf("\nTitulo:%s\nAño publicacion:%i\n", libro[i].titulo, libro[i].pub);
+                    encontrado = 1;
+                }
+            }
+            if(!encontrado) {
+                printf("\nNo se encontro\n");
+            }
+            break;
+        case 3:
+            printf("\nIngrese el año de pub a buscar: ");
+            scanf("%i", &j);
+            encontrado = 0;
+            for(i = 0; i < cantidad; i++) {
+                if(libro[i].pub == j) {
+                    printf("\nSe encontro el año!\n");
+                    printf("\nAutor:%s\nTitulo:%s\n", libro[i].autor, libro[i].titulo);
+                    encontrado = 1;
+                }
+            }
+            if(!encontrado) {
+                printf("\nNo se encontro\n");
+            }
+            break;
+        default:
+            printf("\nOpcion no válida, volvera al menu principal\n");
+    }
+}
+
+void guardar(int cantidad) {
+    int i;
+    FILE *archivo = fopen("librosRojas.txt", "w");
+    
+    if(archivo == NULL) {
+        printf("\nProblema con el archivo\n");
+        return;
+    }
+    
+    for(i = 0; i < cantidad; i++) {
+        fprintf(archivo, "%i:\nTitulo:%s:\nAutor:%s\nAño pub:%d\n", i+1, libro[i].titulo, libro[i].autor, libro[i].pub);
+    }
+    
+    fclose(archivo);
+    printf("\nGuardado con exito\n");
+}
+
+void mostrar(int cantidad) {
+    int i;
+    for(i = 0; i < cantidad; i++) {
+        printf("\n\n%i-\nTitulo:%s\nAutor:%s\nAño:%i", i+1, libro[i].titulo, libro[i].autor, libro[i].pub);
+    }
+}
